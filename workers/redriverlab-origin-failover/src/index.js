@@ -196,9 +196,9 @@ export default {
 
       const fetchOptions = { signal: controller.signal };
       if (originRequest.method === "GET" || originRequest.method === "HEAD") {
+        // No cacheTtl here: any value, 0 included, makes Cloudflare cache every GET
+        // regardless of the origin's Cache-Control and merge simultaneous requests.
         fetchOptions.cf = {
-          cacheTtl: 0,
-          cacheEverything: false,
           // Both apex and www reach the real primary through the proxied www A record.
           // resolveOverride changes DNS resolution only; the request hostname stays intact.
           resolveOverride: "www.redriverlab.me"
