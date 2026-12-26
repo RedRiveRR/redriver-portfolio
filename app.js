@@ -127,9 +127,13 @@
     if (grid) grid.innerHTML = `<p class="project-empty">${esc(message)} <a href="${esc(profileUrl)}" target="_blank" rel="noopener noreferrer">GitHub profilini aç ↗</a></p>`;
   }
 
+  // Public on GitHub but not promoted here; the main site keeps the same list (UNLISTED_REPOS).
+  const unlisted = new Set(["m5stack-nova", "isu-secops-engine", "tesla", "zapret-win-turkey"]);
+
   function renderRepos(repos) {
     const visible = repos
       .filter((repo) => !repo.private && !repo.fork && !repo.archived)
+      .filter((repo) => !unlisted.has(String(repo.name || "").toLowerCase()))
       .sort((a, b) => {
         const starDifference = Number(b.stargazers_count || 0) - Number(a.stargazers_count || 0);
         if (starDifference !== 0) return starDifference;

@@ -1,6 +1,6 @@
 # Projects list
 
-The `Projeler` section lists the account's public repositories (not private, not forks, not archived), sorted by stars and then by last push, top six.
+The `Projeler` section lists the account's public repositories (not private, not forks, not archived), sorted by stars and then by last push, top six. The names in `unlisted` in `app.js` are left out, also from `repos.json`: they stay public on GitHub, the site just does not advertise them. The main site has the same list.
 
 ## Data source
 
@@ -17,7 +17,7 @@ The snapshot is only a fallback, so it can lag behind; visitors whose request su
 
 ```bash
 gh api "users/RedRiveRR/repos?per_page=100&sort=updated&type=owner" \
-  --jq '[.[] | {name,description,language,stargazers_count,html_url,private,fork,archived,pushed_at,updated_at}]' > repos.json
+  --jq '[.[] | select(.name | ascii_downcase | IN("m5stack-nova","isu-secops-engine","tesla","zapret-win-turkey") | not) | {name,description,language,stargazers_count,html_url,private,fork,archived,pushed_at,updated_at}]' > repos.json
 ```
 
 Commit `repos.json` through a pull request like any other change.
